@@ -1,20 +1,22 @@
-#include <climits>
 class Solution {
 public:
     bool isPalindrome(int x) {
-        int original = x ;
         if(x < 0){
-            return false;
+            return false ;
         }
-        int reverse = 0 ;
-        while (x != 0){
-            int rem = x % 10 ;
-            if(reverse > INT_MAX/10 || reverse < INT_MIN/10){
-                return 0 ;
+        string a = to_string(x) ;
+        int l = a.length() ;
+        int i = 0 ;
+        int j = l - 1 ;
+        while(i <= j){
+            if(a[i] != a[j]){
+                return false ;
             }
-            reverse = reverse * 10 + rem ;
-            x = x / 10 ;
+            else{
+                i++ ;
+                j-- ;
+            }
         }
-        return (reverse == original);
+        return true ;
     }
 };
