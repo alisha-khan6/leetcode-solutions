@@ -11,25 +11,21 @@
 class Solution {
 public:
     bool isPalindrome(ListNode* head) {
-        stack<int> s ;
         ListNode* temp = head ;
-        while(temp != NULL){
+        stack<int> s ;
+        while(temp ){
             s.push(temp -> val) ;
             temp = temp -> next ;
         }
-       temp = head;
 
-    while(temp != NULL)
-    {
-        if(temp->val != s.top())
-        {
-            return false;
+        ListNode* temp2 = head ;
+        while(temp2){
+            if(temp2 -> val != s.top())
+                return false ;
+            else{
+            s.pop() ;
+            temp2 = temp2 -> next ;}
         }
-
-        s.pop();
-        temp = temp->next;
-    }
-
-    return true;
+        return true ;
     }
 };
